@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist/site"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://renteia-api.treinador-jhonysmariani-941.workers.dev/api/:splat"
+  status = 200
+  force = true

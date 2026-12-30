@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS public_tenants (
+  slug TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL UNIQUE REFERENCES tenants(id)
+);
+CREATE TABLE IF NOT EXISTS job_state (
+  name TEXT PRIMARY KEY,
+  cursor TEXT NOT NULL
+);
