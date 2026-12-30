@@ -21,11 +21,11 @@ Abra http://localhost:3000. O servidor de desenvolvimento usa SQLite em memória
 - `drizzle/` contém o esquema inicial e migrações aditivas.
 - `npm run build` gera o site em `dist/site` e o Worker em `dist/worker.js`.
 
-O Netlify encaminha `/api/*` ao Worker definido em `netlify.toml`. O Worker aceita requisições de escrita somente da origem configurada em `APP_ORIGIN`. A autenticação usa cookies HttpOnly, Secure e SameSite=Strict. A política CSP do site é gerada no build com hashes dos scripts, integridade SRI e `strict-dynamic`.
+O Netlify encaminha `/api/*` ao Worker definido em `public/_redirects`. O Worker aceita requisições de escrita somente da origem configurada em `APP_ORIGIN`. A autenticação usa cookies HttpOnly, Secure e SameSite=Strict. A política CSP do site é gerada no build com hashes dos scripts, integridade SRI e `strict-dynamic`.
 
 ## Cloudflare
 
-O arquivo `wrangler.toml` identifica o banco D1 e o cron de manutenção. Antes de publicar em outra conta, substitua os identificadores, aplique as migrações com Wrangler e ajuste `APP_ORIGIN` e o destino do proxy Netlify. Execute o build antes de usar Wrangler. Não inclua tokens ou senhas de contas no repositório.
+O arquivo `wrangler.toml` identifica o banco D1 e o cron de manutenção. Antes de publicar em outra conta, substitua os identificadores, aplique as migrações com Wrangler e ajuste `APP_ORIGIN` e o destino em `public/_redirects`. Execute o build antes de usar Wrangler. Não inclua tokens ou senhas de contas no repositório.
 
 ## Acesso e isolamento
 
